@@ -2,18 +2,13 @@ import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { Button } from '@/components/common/Button';
 import { LaneModeToggle } from '@/components/LaneModeToggle';
-import { PlayerInputRow, type RowStatus } from '@/components/PlayerInputRow';
+import { PlayerInputRow, type ExternalRowError, type RowStatus } from '@/components/PlayerInputRow';
 import { ProgressOverlay } from '@/components/ProgressOverlay';
 import { LANE_ORDER, LANE_LABEL_SHORT_KO } from '@/constants/lane';
 import { useBalanceMutation } from '@/hooks/useBalanceMutation';
 import { normalizeRiotId } from '@/schemas/playerForm';
 import type { PlayerFormValues } from '@/schemas/playerForm';
 import type { FailedSummonerLookup, Lane, TeamResult } from '@/types/api';
-
-interface ExternalRowError {
-  value: string;
-  reason: string;
-}
 
 const PLAYER_COUNT = 10;
 

@@ -66,21 +66,29 @@ export function PlayerInputRow({ index, isDuplicate, externalError, onStatusChan
     lookup(trimmed);
   }
 
-  const status: RowStatus = !touched || !trimmedValue
-    ? 'idle'
-    : isDuplicate
-      ? 'duplicate'
-      : isStale
-        ? 'idle'
-        : formatError
-          ? 'format-error'
-          : isFetching
-            ? 'validating'
-            : isSuccess
-              ? 'valid'
-              : isError
-                ? 'fetch-error'
-                : 'idle';
+  const isExternalErrorActive = !!externalError && trimmedValue === externalError.value;
+
+  const status: RowStatus = isExternalErrorActive
+    ? 'fetch-error'
+    : !touched || !trimmedValue
+      ? 'idle'
+      : isDuplicate
+        ? 'duplicate'
+        : isStale
+          ? 'idle'
+          : formatError
+            ? 'format-error'
+            : isFetching
+              ? 'validating'
+              : isSuccess
+                ? 'valid'
+                : isError
+                  ? 'fetch-error'
+                  : 'idle';
+
+  const fetchErrorMessage = isExternalErrorActive
+    ? externalError.reason
+    : error?.message || '존재하지 않는 Riot ID';
 
   const hasError = status === 'duplicate' || status === 'format-error' || status === 'fetch-error';
 
@@ -163,7 +171,7 @@ export function PlayerInputRow({ index, isDuplicate, externalError, onStatusChan
 
         {status === 'fetch-error' && (
           <span id={statusMessageId} className="text-error">
-            {error?.message || '존재하지 않는 Riot ID'}
+            {fetchErrorMessage}
           </span>
         )}
       </div>
