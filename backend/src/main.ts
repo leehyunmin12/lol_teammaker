@@ -20,15 +20,20 @@ async function bootstrap() {
   app.useGlobalInterceptors(new TransformInterceptor());
 
   // CORS_ORIGIN(쉼표로 여러 도메인 구분)을 읽어서 배포 도메인을 허용한다.
-  // 비워두면 개발용 기본값(Vite dev server)만 허용 — 프로덕션에서도 항상 열어줘야
-  // 배포된 프론트가 막히지 않는다 (환경별로 끄고 켜지 않음).
+  // 비워두면 아래 기본값(로컬 dev + Vercel 프론트)을 쓴다 — Railway에 CORS_ORIGIN을
+  // 따로 설정하지 않아도 지금 배포된 프론트가 막히지 않도록 하기 위함.
+  // 프론트 도메인이 바뀌면 Railway의 CORS_ORIGIN 환경변수로 덮어쓰면 된다(코드 재배포 불필요).
+  const DEFAULT_CORS_ORIGINS = [
+    'http://localhost:5173',
+    'https://lol-teammaker.vercel.app',
+  ];
   const corsOrigin = configService.get<string>('CORS_ORIGIN');
   const allowedOrigins = corsOrigin
     ? corsOrigin
         .split(',')
         .map((origin) => origin.trim())
         .filter(Boolean)
-    : ['http://localhost:5173'];
+    : DEFAULT_CORS_ORIGINS;
   app.enableCors({ origin: allowedOrigins });
 
   const swaggerConfig = new DocumentBuilder()
