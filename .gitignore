@@ -1,0 +1,11 @@
+# 루트는 concurrently 등 개발 편의 스크립트용 devDependency만 설치하므로 이것만 무시하면 된다.
+# backend/, frontend/는 각자 .gitignore를 따로 갖는다.
+node_modules
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# OS
+.DS_Store

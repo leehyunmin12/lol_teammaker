@@ -12,6 +12,8 @@ const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'production', 'test'])
     .default('development'),
+  // 쉼표로 여러 도메인 지정 가능 (예: "https://a.com,https://b.com"). 없으면 개발용 기본값으로 폴백.
+  CORS_ORIGIN: z.string().optional(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

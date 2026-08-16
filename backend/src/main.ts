@@ -19,10 +19,17 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new TransformInterceptor());
 
-  // 프론트(React/Vite)는 개발 중 localhost:5173에서 뜨므로 개발 환경에서만 열어준다.
-  if (configService.get('NODE_ENV') !== 'production') {
-    app.enableCors({ origin: 'http://localhost:5173' });
-  }
+  // CORS_ORIGIN(쉼표로 여러 도메인 구분)을 읽어서 배포 도메인을 허용한다.
+  // 비워두면 개발용 기본값(Vite dev server)만 허용 — 프로덕션에서도 항상 열어줘야
+  // 배포된 프론트가 막히지 않는다 (환경별로 끄고 켜지 않음).
+  const corsOrigin = configService.get<string>('CORS_ORIGIN');
+  const allowedOrigins = corsOrigin
+    ? corsOrigin
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+    : ['http://localhost:5173'];
+  app.enableCors({ origin: allowedOrigins });
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('롤 내전 팀 밸런서 API')
